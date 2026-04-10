@@ -1,9 +1,12 @@
 "use client";
 
+import Timer from "./components/timer";
+
 export default function Home(){
   return (
     <main className="main">
-      Home
+      <h1 className="title">Pomodoro</h1>
+      <Timer/>
     </main>
   )
 }
