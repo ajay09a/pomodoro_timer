@@ -5,7 +5,7 @@ type Props = {
   tasks: Task[];
   setTasks: React.Dispatch<React.SetStateAction<Task[]>>;
   activeTaskId: number | null;
-  setActiveTaskId: (id: number) => void;
+  setActiveTaskId: React.Dispatch<React.SetStateAction<number | null>>;
   deleteTask: (id: number) => void;
 };
 
@@ -13,6 +13,8 @@ export default function Todo({tasks, setTasks, activeTaskId, setActiveTaskId, de
     const [isTaskCreating, setIsTaskCreating] = useState(false);
     const [newTask, setNewTask] = useState({work:"", description: ""});
     const [warning, setWarning] = useState("");
+    const [activeNote, setActiveNote] = useState(false);
+    const [showMenu, setShowMenu] = useState(false);
 
     const handleCreatingTask = ()=>{
         if(!newTask.work.trim()){
@@ -35,19 +37,41 @@ export default function Todo({tasks, setTasks, activeTaskId, setActiveTaskId, de
         }
     }
 
+    const deleteAllTasks = () => {
+        setTasks([]);
+        setActiveTaskId(null);
+    };
+
+    const deleteCompletedTasks = () => {
+        setTasks((prev) => prev.filter((t) => !t.completed));
+    };
+
     return (
         <div className="todo">
             <div className="todo_header">
                 <h1>Tasks</h1>
-                <button>More</button>
+                <button onClick={() => setShowMenu((prev) => !prev)}>More</button>
+                {showMenu && (
+                    <div className="more_menu">
+                        <button onClick={deleteAllTasks}>Clear all Tasks</button>
+                        <button onClick={deleteCompletedTasks}>Clear finished Tasks</button>
+                        <button onClick={() => setActiveTaskId(null)}>Clear Active Task</button>
+                    </div>
+                )}
             </div>
             {!isTaskCreating && <button className="new_task_btn" onClick={()=>setIsTaskCreating(true)}>Add Task</button>}
             {isTaskCreating && (
                 <div className="new_task_section">
                     <input value={newTask.work} placeholder="Enter Task" onChange={(e)=>setNewTask((prev)=>({...prev, work: e.target.value}))}/>
-                    <input value={newTask.description} placeholder="describe" onChange={(e)=>setNewTask((prev)=>({...prev, description: e.target.value}))} />
-                    <button onClick={()=>setIsTaskCreating(false)}>Cancel</button>
-                    <button onClick={handleCreatingTask}>Save</button>
+                    {activeNote?
+                        <input value={newTask.description} placeholder="Some notes..." onChange={(e)=>setNewTask((prev)=>({...prev, description: e.target.value}))} />
+                        :
+                        <button className="add_note_inside_task" onClick={()=>setActiveNote(true)}>Add Note</button>
+                    }
+                    <div className="new_task_section_btn">
+                        <button onClick={()=>setIsTaskCreating(false)}>Cancel</button>
+                        <button onClick={handleCreatingTask}>Save</button>
+                    </div>
                 </div>
             )}
             {warning && <p>{warning}</p>}
