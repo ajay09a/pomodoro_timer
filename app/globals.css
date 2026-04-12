@@ -1,0 +1,257 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+body {
+  background: #0f111a;
+  color: #ffffff;
+  min-height: 100vh;
+}
+
+.main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 30px 16px;
+}
+
+.title {
+  text-align: center;
+  font-size: 34px;
+  margin-bottom: 20px;
+  color: #4cafef;
+  letter-spacing: 1px;
+}
+
+.pomodoro {
+  max-width: 420px;
+  margin: 20px auto 40px;
+  padding: 24px;
+  background: #1b1d2a;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.select_pomotimer_section {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.select_pomotimer_section button {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  border-radius: 8px;
+  background: #2a2d40;
+  color: #bbb;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.select_pomotimer_section button:hover {
+  background: #3a3f5a;
+  color: #fff;
+}
+
+.timer_screen {
+  font-size: 64px;
+  font-weight: 700;
+  margin: 25px 0;
+  letter-spacing: 2px;
+}
+
+.start-btn {
+  padding: 12px 26px;
+  border: none;
+  border-radius: 10px;
+  background: #4cafef;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+  font-size: 16px;
+}
+
+.start-btn:hover {
+  background: #3aa0e0;
+}
+
+.start-btn:disabled {
+  background: #444;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.pomodoro p {
+  margin-top: 12px;
+  color: #ff6b6b;
+  font-size: 14px;
+}
+
+.todo {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 20px;
+  background: #151725;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.todo_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  margin-bottom: 15px;
+}
+
+.todo_header h1 {
+  font-size: 20px;
+}
+
+.todo_header button {
+  background: #2a2d40;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+}
+
+.more_menu {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  background: #222438;
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 10;
+}
+
+.more_menu button {
+  background: transparent;
+  border: none;
+  color: white;
+  text-align: left;
+  padding: 6px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.more_menu button:hover {
+  background: #33354d;
+}
+
+.new_task_btn {
+  background: #4cafef;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+
+.new_task_section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.new_task_section input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  background: #1e1f2e;
+  color: white;
+}
+
+.add_note_inside_task {
+  background: #2a2d40;
+  border: none;
+  padding: 8px;
+  border-radius: 8px;
+  color: #aaa;
+  cursor: pointer;
+}
+
+.new_task_section_btn {
+  display: flex;
+  justify-content: space-between;
+}
+
+.new_task_section_btn button {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.new_task_section_btn button:first-child {
+  background: #444;
+  color: white;
+}
+
+.new_task_section_btn button:last-child {
+  background: #4cafef;
+  color: white;
+}
+
+.todo p {
+  color: #ff6b6b;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.tasks {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task {
+  padding: 12px;
+  background: #1e2030;
+  border: 1px solid #2c2f45;
+  border-radius: 10px;
+}
+
+.task strong {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.task p {
+  font-size: 13px;
+  color: #aaa;
+}
+
+.task_btn {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.task_btn button {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: #2a2d40;
+  color: white;
+  transition: 0.2s;
+}
+
+.task_btn button:hover {
+  background: #3a3f5a;
+}

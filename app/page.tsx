@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Timer from "./components/timer";
 import Todo from "./components/todo";
+import "./globals.css"
 
 export type Task = {
   id: number;
