@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Timer from "./components/timer";
 import Todo from "./components/todo";
 import "./globals.css"
@@ -28,6 +28,18 @@ export default function Home(){
       setActiveTaskId(null);
     }
   };
+
+  useEffect(() => {
+    const savedTasks = localStorage.getItem("tasks");
+    if (savedTasks) {
+      setTasks(JSON.parse(savedTasks));
+    }
+  }, []);
+
+  useEffect(() => {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+  }, [tasks]);
+  
   return (
     <main className="main">
       <h1 className="title">Pomodoro</h1>
