@@ -53,9 +53,9 @@ export default function Todo({tasks, setTasks, activeTaskId, setActiveTaskId, de
                 <button onClick={() => setShowMenu((prev) => !prev)}>More</button>
                 {showMenu && (
                     <div className="more_menu">
-                        <button onClick={deleteAllTasks}>Clear all Tasks</button>
-                        <button onClick={deleteCompletedTasks}>Clear finished Tasks</button>
-                        <button onClick={() => setActiveTaskId(null)}>Clear Active Task</button>
+                        <button onClick={()=>{deleteAllTasks(); setShowMenu((prev) => !prev)}}>Clear all Tasks</button>
+                        <button onClick={()=>{deleteCompletedTasks(); setShowMenu((prev) => !prev)}}>Clear finished Tasks</button>
+                        <button onClick={() => {setActiveTaskId(null); setShowMenu((prev) => !prev)}}>Clear Active Task</button>
                     </div>
                 )}
             </div>
@@ -77,10 +77,11 @@ export default function Todo({tasks, setTasks, activeTaskId, setActiveTaskId, de
             {warning && <p>{warning}</p>}
             <ul className="tasks">
                 {tasks?.map((t)=>(
-                    <li className="task" key={t.id}>
+                    <li className={`task ${t.completed ? "completed" : ""}`} key={t.id}>
                         <strong>{t.text}</strong><p>{t.description}</p>
+                        {t.completed && <span>Completed</span>}
                         <div className="task_btn">
-                            <button onClick={()=>handleTaskStart(t.id)}>Start</button>
+                            <button className={t.completed?"disabled-btn":""} onClick={()=>handleTaskStart(t.id)} disabled={t.completed}>Start</button>
                             <button onClick={()=>deleteTask(t.id)}>Delete</button>
                         </div>
                     </li>

@@ -5,10 +5,28 @@ type Props = {
   onComplete: () => void;
 };
 
+const DEFAULT_POMO = 25*60;
+
 export default function Timer({activeTaskId, onComplete}: Props){
     const [isRunning, setIsRunning] = useState(false);
     const [pomoTimer, setPomoTimer] = useState(25*60);
     const [mode, setMode] = useState<"pomodoro" | "short" | "long">("pomodoro");
+
+    useEffect(() => {
+        if (pomoTimer === 0 && mode === "pomodoro") {
+            onComplete();
+            setIsRunning(false);
+            setMode("pomodoro");
+            setPomoTimer(DEFAULT_POMO);
+        }
+    }, [pomoTimer, mode, onComplete]);
+
+    useEffect(()=>{
+        if(pomoTimer === 0 && mode !== "pomodoro"){
+            setIsRunning(false);
+            setPomoTimer(mode==="short"?5:15)
+        }
+    },[pomoTimer, mode])
 
     useEffect(()=>{
         if(!isRunning){
@@ -18,21 +36,12 @@ export default function Timer({activeTaskId, onComplete}: Props){
             setIsRunning(false);
         }
         const interval = setInterval(() => {
-            setPomoTimer((prev) => {
-                if(prev === 1){
-                    onComplete();
-                }
-                if (prev === 0) {
-                clearInterval(interval);
-                return 0;
-                }
-                return prev - 1;
-            });
+            setPomoTimer((prev) => prev - 1);
             }, 1000);
 
             return () => clearInterval(interval);
 
-    },[isRunning, onComplete])
+    },[isRunning, mode, activeTaskId])
 
     const formatTime = (pomoTimer:number) => {
         const minutes = Math.floor(pomoTimer / 60);
